@@ -383,7 +383,7 @@ function FunnelReportingHelpContent({title, description, completenessTitle, repo
 function FunnelAnalysisHelpContent({title, analysisScope}) {
   return <div className="goals-help-content attract-reporting-help-content">
     <section><p>{title}</p><strong>Оценка:</strong><ul><li><b>1 балл (100%)</b> — комплексный анализ ({analysisScope}).</li><li><b>0,5 балла (50%)</b> — неполный анализ.</li></ul></section>
-    <section><p>Перечень инициатив по отклонениям.</p><strong>Оценка:</strong><ul><li><b>1 балл (100%)</b> — составлен перечень инициатив.</li><li><b>0,5 балла (50%)</b> — перечень отсутствует.</li></ul></section>
+    <section><p>Перечень инициатив по отклонениям.</p><strong>Оценка:</strong><ul><li><b>1 балл (100%)</b> — составлен перечень инициатив.</li><li><b>0 баллов (0%)</b> — перечень отсутствует.</li></ul></section>
     <section><p>Бенчмарки по показателям воронки: цели, динамика, рыночные бенчмарки.</p><strong>Оценка:</strong><ul><li><b>1 балл (100%)</b> — есть бенчмарки.</li><li><b>0 баллов (0%)</b> — бенчмарки отсутствуют.</li></ul></section>
   </div>;
 }
