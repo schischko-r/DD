@@ -4,6 +4,8 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "calculate:ddi": "node scripts/calculate-ddi.mjs",
+    "test:ddi": "node --test scripts/calculate-ddi.test.mjs scripts/verify-manual-assessments.test.mjs src/domain/completeBlockPercent.test.js src/domain/productQuarterComparison.test.js src/domain/campaignMetricsQ3.test.js src/domain/backlogTeamSelection.test.js",
     "dev": "vite --host 127.0.0.1",
     "prebuild": "node scripts/verify-manual-assessments.mjs",
     "build": "vite build",
