@@ -131,8 +131,15 @@ export function summarizeRecommendationUplifts(recommendations, visibleLimit = 4
   };
 }
 
-export function blockPercent(block) {
-  const metrics = block.metrics || [];
+export function blockCalculationMetrics(block, period) {
+  const metrics = block?.metrics || [];
+  if (!['II кв. 2026', 'III кв. 2026'].includes(period)
+    || !['attract', 'churn'].includes(block?.code)) return metrics;
+  return metrics.filter((metric) => metric.code !== `${block.code}.regulyarnostь`);
+}
+
+export function blockPercent(block, period) {
+  const metrics = blockCalculationMetrics(block, period);
   const value = metrics.reduce((sum, metric) => sum + Number(metric.value || 0), 0);
   const max = metrics.reduce((sum, metric) => sum + Number(metric.max_value || 0), 0);
   return percent(value, max);
@@ -161,10 +168,10 @@ export function previousQuarterIndexDelta(product, score, baselineProducts = [],
   return {value: score - rows[0].score, previousScore: rows[0].score, previousPeriod: previous[0].period};
 }
 
-export function radarBlockPercent(block) {
-  const metrics = block?.metrics || [];
+export function radarBlockPercent(block, period) {
+  const metrics = blockCalculationMetrics(block, period);
   if (!metrics.some((metric) => metric.is_applicabble_flg !== false)) return null;
-  return blockPercent(block);
+  return blockPercent({metrics});
 }
 
 export function antiTopBlockLabel(blockName) {

@@ -16,7 +16,7 @@ import {
 } from '../features/html-pages/htmlPageTools.js';
 import {metricAiActionRecommendations} from './teamProfileAiSkillNavigation.js';
 import {researchActionForMetric} from './teamProfileResearchLinks.js';
-import {completeBlockPercent, completeProductPercent, maturityLevelName, previousQuarterIndexDelta, isQ3CampaignMetricHidden, isDdIndexMetricForPeriod} from '../domain/report.js';
+import {blockCalculationMetrics, completeBlockPercent, completeProductPercent, maturityLevelName, previousQuarterIndexDelta, isQ3CampaignMetricHidden, isDdIndexMetricForPeriod} from '../domain/report.js';
 import {buildTeamProfileRadarData} from '../domain/teamProfileSelection.js';
 import {flattenRoadmapItems} from './teamProfileRoadmapGroups.js';
 import {displayProductName, displayText, formatRoadmapUplift, isDepositOutflowAnalysis, nextMaturityLevel, roadmapLevelChanged} from '../domain/report.js';
@@ -1213,12 +1213,13 @@ export function TeamProfilePage({product, products, rows, baselineRows = [], bas
             const visibleMetrics = (block.metrics || []).filter(isVisibleMetric);
             const blockMetrics = filterMetricsForBlock(block, visibleMetrics);
             const metrics = filterInapplicableMetricSubgroups(blockMetrics, metricGroup);
-            const blockScore = blockPercent(block);
+            const blockScore = blockPercent(block, product.period);
             const growth = quarterComparison ? quarterBlockGrowth(quarterComparison, aggregateBlock.code) : blockActualGrowth(block, maxPoints, product.period);
             const allIrrelevant = visibleMetrics.length > 0 && visibleMetrics.every((metric) => metric.is_applicabble_flg === false);
             const isOpen = open.has(block.code);
-            const value = metrics.reduce((sum, metric) => sum + Number(metric.value || 0), 0);
-            const max = metrics.reduce((sum, metric) => sum + Number(metric.max_value || 0), 0);
+            const calculationMetrics = blockCalculationMetrics({...block, metrics}, product.period);
+            const value = calculationMetrics.reduce((sum, metric) => sum + Number(metric.value || 0), 0);
+            const max = calculationMetrics.reduce((sum, metric) => sum + Number(metric.max_value || 0), 0);
             const blockLinks = linksForBlock(block, product.metrics || [], product);
             const participantLinks = (block.participant_links || []).filter((item) => item?.label && (item.url || item.link));
             const instructions = (block.tools || []).filter((tool) => tool.kind === 'instruction' && tool.button?.link);

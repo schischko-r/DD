@@ -349,7 +349,7 @@ export function blockActualGrowth(block, maxIndexPoints, currentPeriod) {
 }
 
 export function buildTeamProfileRadarData(product, products, blocks) {
-  const blockValue = (team, block) => team.isPlaceholder ? completeBlockPercent(block, team.period) : radarBlockPercent(block);
+  const blockValue = (team, block) => team.isPlaceholder ? completeBlockPercent(block, team.period) : radarBlockPercent(block, team.period);
   const benchmarkProducts = products.filter((item) => item.period === product.period
     && /продукт|сегмент|product|segment/i.test(String(item.type || '')));
   return blocks.map((block) => {
