@@ -36,12 +36,13 @@ test('credit card and Prime exclusions reproduce the independent point calculati
   assert.equal(calculateDdi({teams: ['Кредитные карты']}).rows[0].baseline.earned, 14.55);
 });
 
-test('top 20 product funnels includes the four-way tie and excludes teams missing an applicable block', () => {
+test('product funnel ranking preserves the shared cutoff and excludes teams missing an applicable block', () => {
   const result = calculateDdi({blocks: ['attract', 'churn'], top: 20});
-  assert.equal(result.rows.length, 22);
+  assert.equal(result.rows.length, 20);
   close(result.rows[0].scenario.percent, 575 / 6);
   assert.deepEqual(result.rows.filter(row => row.rank === 19).map(row => row.name).sort(),
-    ['ИСЖ', 'Образовательный кредит', 'Платежи', 'Сделка ИЖС'].sort());
+    ['Личная защита Плюс', 'Переводы по РФ'].sort());
+  assert.deepEqual(calculateDdi({blocks: ['attract', 'churn'], top: 19}).rows, result.rows);
   for (const name of ['Выписки, справки', 'СберСова', 'СберСпасибо', 'SberID']) {
     assert.ok(result.unranked.some(row => row.name === name));
   }

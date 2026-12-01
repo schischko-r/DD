@@ -4210,6 +4210,77 @@
       "unit": "УБ",
       "type": "Продукт",
       "metrics": {
+        "attract.nalichie_self_service": {
+          "rawValue": 1,
+          "source": {
+            "origin": "userConfirmedQ3ScoreCorrection",
+            "confirmedBy": "user",
+            "date": "2026-11-30",
+            "period": "III кв. 2026",
+            "sourceName": "Личная защита Плюс",
+            "sourceMetricName": "Наличие Self-service",
+            "approvalGroup": "personal-protection-self-service-2026-11-30",
+            "previousAssessment": {
+              "value": 0,
+              "maxValue": 0.5,
+              "rawValue": 0,
+              "source": {
+                "origin": "userConfirmedMissingAsZero",
+                "period": "III кв. 2026",
+                "confirmedBy": "user",
+                "confirmedAt": "2026-10-29",
+                "sourceName": "Личная защита Плюс",
+                "metricCode": "attract.nalichie_self_service",
+                "previousQ3Value": null,
+                "reason": "По явному указанию пользователя отсутствующее значение III квартала установлено равным 0.",
+                "rawValue": 0
+              }
+            },
+            "correction": {
+              "origin": "userConfirmedQ3ScoreCorrection",
+              "confirmedBy": "user",
+              "date": "2026-11-30",
+              "period": "III кв. 2026",
+              "rawValue": 1,
+              "note": "Прямая оценка пользователя: Наличие Self-service у Личной защиты Плюс = 100% действующего максимума за III квартал 2026. Остальные метрики, веса, применимость и II квартал сохраняются."
+            }
+          }
+        },
+        "attract.campaign_launches": {
+          "rawValue": 1,
+          "source": {
+            "origin": "userConfirmedQ3ScoreCorrection",
+            "confirmedBy": "user",
+            "date": "2026-11-30",
+            "period": "III кв. 2026",
+            "sourceName": "Личная защита Плюс",
+            "sourceMetricName": "Запуски кампаний за квартал",
+            "previousAssessment": {
+              "value": 0,
+              "maxValue": 0.5,
+              "rawValue": 0,
+              "source": {
+                "origin": "userConfirmedMissingAsZero",
+                "period": "III кв. 2026",
+                "confirmedBy": "user",
+                "confirmedAt": "2026-10-29",
+                "sourceName": "Личная защита Плюс",
+                "metricCode": "attract.campaign_launches",
+                "previousQ3Value": null,
+                "reason": "По явному указанию пользователя отсутствующее значение III квартала установлено равным 0.",
+                "rawValue": 0
+              }
+            },
+            "correction": {
+              "origin": "userConfirmedQ3ScoreCorrection",
+              "confirmedBy": "user",
+              "date": "2026-11-30",
+              "period": "III кв. 2026",
+              "rawValue": 1,
+              "note": "Прямая оценка пользователя: Запуски кампаний за квартал у Личной защиты Плюс = 100% действующего максимума за III квартал 2026."
+            }
+          }
+        },
         "general.znanie_produktov_sputnikov": {
           "rawValue": 1,
           "source": {
@@ -4487,10 +4558,90 @@
           }
         }
       }
+    },
+    {
+      "id": "8d8237a3-4012-5931-a9b4-de6dd6fb934a¦Залоговое страхование (корпоративное страхование)",
+      "name": "Залоговое страхование (корпоративное страхование)",
+      "unit": "УБ",
+      "type": "Продукт",
+      "metrics": {
+        "attract.campaign_launches": {
+          "rawValue": 1,
+          "source": {
+            "origin": "userConfirmedQ3ScoreCorrection",
+            "confirmedBy": "user",
+            "date": "2026-12-01",
+            "period": "III кв. 2026",
+            "sourceName": "Залоговое страхование (корпоративное страхование)",
+            "sourceMetricName": "Запуски кампаний за квартал",
+            "approvalGroup": "corporate-insurance-campaigning-2026-12-01",
+            "previousAssessment": {
+              "value": 0,
+              "maxValue": 0.5,
+              "rawValue": 0,
+              "source": {
+                "origin": "userConfirmedMissingAsZero",
+                "period": "III кв. 2026",
+                "confirmedBy": "user",
+                "confirmedAt": "2026-10-29",
+                "sourceName": "Залоговое страхование (корпоративное страхование)",
+                "metricCode": "attract.campaign_launches",
+                "previousQ3Value": null,
+                "reason": "По явному указанию пользователя отсутствующее значение III квартала установлено равным 0.",
+                "rawValue": 0
+              }
+            },
+            "correction": {
+              "origin": "userConfirmedQ3ScoreCorrection",
+              "confirmedBy": "user",
+              "date": "2026-12-01",
+              "period": "III кв. 2026",
+              "rawValue": 1,
+              "note": "Прямое указание пользователя: Запуски кампаний за квартал у корпоративного залогового страхования = 100% действующего максимума за III квартал 2026. Остальные метрики, веса, применимость и II квартал сохраняются."
+            }
+          }
+        },
+        "attract.nalichie_self_service": {
+          "rawValue": 1,
+          "source": {
+            "origin": "userConfirmedQ3ScoreCorrection",
+            "confirmedBy": "user",
+            "date": "2026-12-01",
+            "period": "III кв. 2026",
+            "sourceName": "Залоговое страхование (корпоративное страхование)",
+            "sourceMetricName": "Наличие Self-service",
+            "approvalGroup": "corporate-insurance-campaigning-2026-12-01",
+            "previousAssessment": {
+              "value": 0,
+              "maxValue": 0.5,
+              "rawValue": 0,
+              "source": {
+                "origin": "userConfirmedMissingAsZero",
+                "period": "III кв. 2026",
+                "confirmedBy": "user",
+                "confirmedAt": "2026-10-29",
+                "sourceName": "Залоговое страхование (корпоративное страхование)",
+                "metricCode": "attract.nalichie_self_service",
+                "previousQ3Value": null,
+                "reason": "По явному указанию пользователя отсутствующее значение III квартала установлено равным 0.",
+                "rawValue": 0
+              }
+            },
+            "correction": {
+              "origin": "userConfirmedQ3ScoreCorrection",
+              "confirmedBy": "user",
+              "date": "2026-12-01",
+              "period": "III кв. 2026",
+              "rawValue": 1,
+              "note": "Прямое указание пользователя: Наличие Self-service у корпоративного залогового страхования = 100% действующего максимума за III квартал 2026. Остальные метрики, веса, применимость и II квартал сохраняются."
+            }
+          }
+        }
+      }
     }
   ],
   "counts": {
-    "teams": 49,
-    "facts": 134
+    "teams": 50,
+    "facts": 138
   }
 }
