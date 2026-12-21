@@ -193,7 +193,7 @@ test('final Q3 pipeline uses workbook scores including zeros, carries missing Q2
         assert.equal(metric.value, laterCbp.rawValue * metric.max_value, 'later explicit CBP correction remains authoritative');
         continue;
       }
-      if (product.name === 'Интернет-Эквайринг'
+      if (['Интернет-Эквайринг', 'Потребительский кредит'].includes(product.name)
         && ['general.klienty_s_produktom', 'general.mau_produkta'].includes(metric.code)) {
         assert.equal(metric.value, metric.max_value, `${product.name}: ${metric.code} user correction`);
         assert.equal(metric.source.origin, 'userConfirmedQ3ScoreCorrection');

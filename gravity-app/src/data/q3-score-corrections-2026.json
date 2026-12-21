@@ -4638,10 +4638,56 @@
           }
         }
       }
+    },
+    {
+      "id": "3db3e72b-6602-5c2d-8b17-d7d7d6c26acd¦Потребительский кредит",
+      "name": "Потребительский кредит",
+      "unit": "CBP",
+      "type": "Продукт",
+      "metrics": {
+        "general.mau_produkta": {
+          "rawValue": 1,
+          "source": {
+            "origin": "userConfirmedQ3ScoreCorrection",
+            "confirmedBy": "user",
+            "date": "2026-12-21",
+            "period": "III кв. 2026",
+            "sourceName": "Потребительский кредит",
+            "sourceMetricName": "MAU продукта",
+            "correction": {
+              "origin": "userConfirmedQ3ScoreCorrection",
+              "confirmedBy": "user",
+              "date": "2026-12-21",
+              "period": "III кв. 2026",
+              "rawValue": 1,
+              "note": "По указанию пользователя «MAU продукта» у продукта «Потребительский кредит» за III квартал 2026 года — 100%."
+            }
+          }
+        },
+        "general.klienty_s_produktom": {
+          "rawValue": 1,
+          "source": {
+            "origin": "userConfirmedQ3ScoreCorrection",
+            "confirmedBy": "user",
+            "date": "2026-12-21",
+            "period": "III кв. 2026",
+            "sourceName": "Потребительский кредит",
+            "sourceMetricName": "Клиенты с продуктом",
+            "correction": {
+              "origin": "userConfirmedQ3ScoreCorrection",
+              "confirmedBy": "user",
+              "date": "2026-12-21",
+              "period": "III кв. 2026",
+              "rawValue": 1,
+              "note": "По указанию пользователя «Клиенты с продуктом» у продукта «Потребительский кредит» за III квартал 2026 года — 100%."
+            }
+          }
+        }
+      }
     }
   ],
   "counts": {
-    "teams": 50,
-    "facts": 138
+    "teams": 51,
+    "facts": 140
   }
 }

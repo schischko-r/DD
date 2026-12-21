@@ -81,6 +81,15 @@
       }
     },
     {
+      "id": "89b13e92-db89-516e-823f-1d102242bdc9¦КАСКО",
+      "name": "КАСКО",
+      "unit": "УБ",
+      "type": "Продукт",
+      "metrics": {
+        "hyp.datadriven_rating_7_5": {"rawValue": 1, "source": {"origin": "userConfirmedResearchMetricCorrection", "confirmedBy": "user", "date": "2026-12-21", "period": "III кв. 2026", "correctedFromRawValue": 0, "rule": "По указанию пользователя от 21.12.2026 оценка исследований КАСКО за III квартал установлена в 100%."}}
+      }
+    },
+    {
       "id": "12e8afe0-485e-5aa1-9827-45fad098a603¦SberPay NFC",
       "name": "SberPay NFC",
       "unit": "DB",
