@@ -22,6 +22,22 @@ class BacklogCliDefaultsTest(unittest.TestCase):
         self.assertEqual(args.history_start.isoformat(), "2026-02-01")
         self.assertEqual(args.history_end.isoformat(), "2026-09-30")
 
+    def test_kpds_classification_applies_only_to_listed_imported_tickets(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "tickets.xlsx"
+            row = {
+                "Created": "2026-08-01", "Resolved": "", "Status": "Open",
+                "Issue key": "kpds-1051", "direction": "Отчеты",
+                "scenario": "excel_reports", "team": "Личная защита Плюс",
+            }
+            _write_minimal_xlsx(path, [row, {**row, "Issue key": "KPDS-1052"}])
+            payload = backlog.build_payload(path)
+
+        august = _month(payload, "2026-08")
+        self.assertEqual(august["createdCount"], 2)
+        self.assertEqual(_category(august["scenarios"], "customer_experience_analytics")["count"], 1)
+        self.assertEqual(_category(august["scenarios"], "excel_reports")["count"], 1)
+
 
 class WorkbookSheetDiscoveryTest(unittest.TestCase):
     def test_sheet_element_is_not_used_as_a_boolean(self) -> None:

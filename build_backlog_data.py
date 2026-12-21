@@ -82,6 +82,14 @@ SCENARIO_ALIASES = {
     "metric_calculation": "metrics_calculation",
     "social_communication": "social_communications",
 }
+# Issue-level classifications supplied for the KPDS backlog decomposition.
+# These apply only to rows present in an import.
+KPDS_CUSTOMER_EXPERIENCE_ANALYTICS_KEYS = frozenset({
+    "KPDS-1051", "KPDS-1048", "KPDS-1016", "KPDS-975", "KPDS-960",
+    "KPDS-959", "KPDS-944", "KPDS-937", "KPDS-925", "KPDS-906",
+    "KPDS-895", "KPDS-873", "KPDS-865", "KPDS-852", "KPDS-847",
+    "KPDS-844", "KPDS-829", "KPDS-826", "KPDS-825", "KPDS-820",
+})
 SCENARIO_CONTINUOUS_25TH_HOURS = {
     "AI": 2.11,
     "BI_bugfix": 0.82,
@@ -690,8 +698,12 @@ def read_tickets(
         if resolved is not None:
             observed_dates[team_key].append(resolved)
         normalized_status = row["Status"].strip().casefold()
-        direction_key, direction_label = _normalize_direction(row["direction"])
-        scenario_key, scenario_label = _normalize_scenario(row["scenario"])
+        direction, scenario = row["direction"], row["scenario"]
+        if issue_key.upper() in KPDS_CUSTOMER_EXPERIENCE_ANALYTICS_KEYS:
+            direction = "Аналитика"
+            scenario = "customer_experience_analytics"
+        direction_key, direction_label = _normalize_direction(direction)
+        scenario_key, scenario_label = _normalize_scenario(scenario)
         parsed_rows.append(
             Ticket(
                 team_key=team_key,
