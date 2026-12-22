@@ -1,9 +1,10 @@
 .ddi-matrix-modal {
   --g-modal-margin: 0px;
   --g-modal-width: 100vw;
-  --g-modal-height: 100dvh;
+  --g-modal-height: 100%;
   --g-modal-border-radius: 0px;
 }
+.ddi-matrix-modal .g-modal__content-aligner { height: 100%; }
 .ddi-matrix {
   --name-width: clamp(244px, 21vw, 330px);
   --ddi-width: 87px;
@@ -15,21 +16,60 @@
   background: var(--paper);
   font-variant-numeric: tabular-nums;
 }
-.ddi-matrix header, .ddi-matrix-controls, .ddi-matrix footer, .ddi-matrix footer span,
+.ddi-matrix footer, .ddi-matrix footer span,
 .ddi-matrix-heading, .ddi-matrix-sort, .ddi-matrix-name {
   display: flex;
   align-items: center;
 }
-.ddi-matrix header { gap: 14px; padding: 16px 0 12px; color: var(--g-color-text-secondary); }
-.ddi-matrix header h2 { margin: 0; font-size: 22px; line-height: 28px; color: var(--g-color-text-primary); }
-.ddi-matrix header .g-button, .ddi-matrix-search, .ddi-matrix-note { margin-left: auto; }
-.ddi-matrix-controls { gap: 12px; flex-wrap: wrap; padding-bottom: 16px; }
-.ddi-matrix .ddi-matrix-search { width: 252px; }
+.ddi-matrix-controls {
+  display: grid;
+  grid-template-areas: "title types group search close";
+  grid-template-columns: auto 1fr auto clamp(224px, 18vw, 300px) auto;
+  align-items: center;
+  gap: 16px;
+  min-height: 76px;
+}
+.ddi-matrix-title { grid-area: title; padding-right: 24px; border-right: 1px solid var(--g-color-line-generic); }
+.ddi-matrix-title h2 { margin: 0; font-size: 20px; line-height: 24px; letter-spacing: -.4px; }
+.ddi-matrix-title span { font-size: 12px; line-height: 18px; color: var(--g-color-text-secondary); }
+.ddi-matrix-types {
+  grid-area: types;
+  align-self: stretch;
+  display: flex;
+  gap: clamp(16px, 1.6vw, 30px);
+  padding-inline: 8px;
+}
+.ddi-matrix-types label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--g-color-text-complementary);
+  cursor: pointer;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.ddi-matrix-types span { font-size: 12px; color: var(--g-color-text-secondary); font-weight: 400; }
+.ddi-matrix-types label:hover, .ddi-matrix-types label:has(:checked),
+.ddi-matrix-types label:has(:checked) span { color: var(--g-color-text-info-heavy); }
+.ddi-matrix-types label:has(:checked)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--g-color-text-info);
+}
+.ddi-matrix-types label:has(:focus-visible) { outline: 2px solid var(--g-color-line-focus); outline-offset: -2px; }
+.ddi-matrix-group { grid-area: group; }
+.ddi-matrix-search { grid-area: search; min-width: 0; }
+.ddi-matrix-search .g-text-input__additional-content_placement_start { padding-left: 10px; color: var(--g-color-text-secondary); }
+.ddi-matrix-close { grid-area: close; }
+.ddi-matrix-note { margin-left: auto; }
 .ddi-matrix-scroll { overflow: auto; flex: 1; border-block: 1px solid var(--g-color-line-generic); }
 .ddi-matrix table {
   table-layout: fixed;
   width: 100%;
-  min-width: calc(var(--name-width) + var(--ddi-width) + 120px * var(--block-count));
+  min-width: calc(var(--name-width) + var(--ddi-width) + 120px * var(--block-count) + var(--toggle-width));
   border-spacing: 0;
   font-size: 13px;
   line-height: 16px;
@@ -39,6 +79,7 @@
 .ddi-matrix [data-column="name"] { left: 0; min-width: var(--name-width); width: var(--name-width); }
 .ddi-matrix [data-column="ddi"] { left: var(--name-width); width: var(--ddi-width); padding-right: 6px; border-right: 1px solid var(--g-color-line-generic); }
 .ddi-matrix thead th { position: sticky; top: 0; z-index: 2; border-bottom: 1px solid var(--g-color-line-generic); }
+.ddi-matrix thead .ddi-matrix-toggle { right: 0; width: var(--toggle-width); z-index: 3; }
 .ddi-matrix thead [data-column="name"], .ddi-matrix thead [data-column="ddi"] { z-index: 3; }
 .ddi-matrix-heading { justify-content: center; gap: 4px; min-height: 60px; padding: 4px; }
 .ddi-matrix-sort, .ddi-matrix-name button {
@@ -66,16 +107,37 @@
 .ddi-matrix footer { flex-wrap: wrap; gap: 6px 16px; padding: 12px 0; color: var(--g-color-text-secondary); font-size: 12px; }
 .ddi-matrix footer span { gap: 5px; }
 .ddi-matrix footer i { width: 12px; height: 12px; border-radius: 3px; border: 1px solid color-mix(in srgb, currentColor 24%, transparent); }
+@media (max-width: 1220px) {
+  .ddi-matrix-controls {
+    grid-template-areas: "title search close" "types group group";
+    grid-template-columns: 1fr auto auto;
+    gap: 6px 12px;
+    padding-top: 12px;
+  }
+  .ddi-matrix-title { display: flex; align-items: baseline; gap: 12px; border: none; padding: 0; }
+  .ddi-matrix .ddi-matrix-search { width: clamp(220px, 28vw, 270px); }
+  .ddi-matrix-types { padding: 0; min-height: 50px; }
+  .ddi-matrix-group { justify-self: end; }
+}
 @media (max-width: 760px) {
   .ddi-matrix { --name-width: 150px; --ddi-width: 60px; padding: 0 10px; }
-  .ddi-matrix header { padding: 6px 0; gap: 8px; }
-  .ddi-matrix header h2 { font-size: 18px; }
-  .ddi-matrix-controls { gap: 6px; padding-bottom: 8px; }
-  .ddi-matrix-controls > :first-child { max-width: 100%; overflow-x: auto; }
-  .ddi-matrix-controls .g-segmented-radio-group__option-text { margin-inline: 6px; font-size: 12px; }
-  .ddi-matrix .ddi-matrix-search { flex: 1; min-width: 110px; }
+  .ddi-matrix-controls {
+    grid-template-areas: "title title close" "group search search" "types types types";
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 4px 8px;
+    padding-top: 6px;
+  }
+  .ddi-matrix-title h2 { font-size: 18px; }
+  .ddi-matrix-types { min-height: 42px; gap: 12px; overflow-x: auto; font-size: 12px; }
+  .ddi-matrix-group .g-segmented-radio-group__option-text { margin-inline: 8px; font-size: 12px; }
+  .ddi-matrix-group svg { display: none; }
+  .ddi-matrix .ddi-matrix-search { width: 100%; }
   .ddi-matrix-name { align-items: flex-start; justify-content: center; flex-direction: column; gap: 0; padding: 2px 4px; }
   .ddi-matrix-name button { max-width: 100%; font-size: 12px; }
   .ddi-matrix-name small { margin-left: 0; line-height: 13px; }
   .ddi-matrix footer { padding: 6px 0; font-size: 11px; gap: 4px 8px; }
+}
+@media (max-width: 470px) {
+  .ddi-matrix-types { gap: 10px; justify-content: space-between; }
+  .ddi-matrix-types span { display: none; }
 }
