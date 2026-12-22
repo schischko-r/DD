@@ -9,10 +9,14 @@ export function previousQuarterPeriod(period) {
   return index ? `${QUARTERS[index - 1]} кв. ${match[2]}` : `IV кв. ${Number(match[2]) - 1}`;
 }
 
+export function summaryBlockPercent(product, block) {
+  return product.isPlaceholder ? completeBlockPercent(block, product.period) : radarBlockPercent(block, product.period);
+}
+
 function blockAverage(products, code) {
   const values = products.map(product => {
     const block = product.metrics?.find(block => block.code === code);
-    return product.isPlaceholder ? completeBlockPercent(block, product.period) : radarBlockPercent(block || {metrics: []}, product.period);
+    return summaryBlockPercent(product, block);
   }).filter(Number.isFinite);
   return values.length ? Math.round(values.reduce((sum, value) => sum + value, 0) / values.length) : null;
 }
