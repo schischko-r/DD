@@ -9,7 +9,6 @@ import './DashboardMatrix.css';
 const defaultSort = {code: 'ddi', ascending: false};
 const secondaryBlocks = new Set(['dannye', 'rezulьtativnostь', 'analiz_effektivnostь', 'modeli_i_ai_proniknovenie']);
 const legend = [['danger', '< 40%'], ['warning', '40–60%'], ['info', '61–80%'], ['success', '81–100%']];
-const format = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 3});
 
 export function DashboardMatrix({products, rows, period, categories, onClose, onOpen}) {
   const [category, setCategory] = useState('all');
@@ -120,11 +119,9 @@ export function DashboardMatrix({products, rows, period, categories, onClose, on
                 </th>
                 {visibleColumns.map(({code, name}) => {
                   const score = item.scores[code];
-                  const detail = code === 'funnel' && score != null
-                    ? ` · ${format.format(item.funnel.earned)} из ${format.format(item.funnel.maximum)} баллов` : '';
                   return <td key={code} data-column={code}>
                     <span data-tone={maturityTheme(maturityLevelName(score))}
-                      title={`${item.name} · ${name} · ${score == null ? 'Нет оценки' : score + '%'}${detail}`}>
+                      title={`${item.name} · ${name} · ${score == null ? 'Нет оценки' : score + '%'}`}>
                       {score == null ? '—' : `${score}%`}
                     </span>
                   </td>;
