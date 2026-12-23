@@ -80,10 +80,11 @@ export function DashboardMatrix({products, rows, period, categories, onClose, on
           <table aria-label={`Оценки по блокам за ${period}`}
             style={{'--block-count': visibleColumns.length - 1, '--toggle-width': secondary.length ? '36px' : '0px'}}>
             <thead><tr>
-              {[{code: 'name', name: heading}, ...visibleColumns].map(({code, name}) => {
+              {[{code: 'name', name: heading}, ...visibleColumns].map(({code, name, detail}) => {
                 const active = activeSort.code === code;
                 return (
-                  <th key={code} scope="col" data-column={code} aria-sort={active ? (activeSort.ascending ? 'ascending' : 'descending') : 'none'}>
+                  <th key={code} scope="col" data-column={code} className={detail ? 'ddi-matrix-detail' : undefined}
+                    aria-sort={active ? (activeSort.ascending ? 'ascending' : 'descending') : 'none'}>
                     <div className="ddi-matrix-heading">
                       {code === 'funnel' && <Button size="xs" view="outlined" aria-expanded={expanded}
                         title={expanded ? 'Свернуть воронки' : 'Раскрыть воронки'}
