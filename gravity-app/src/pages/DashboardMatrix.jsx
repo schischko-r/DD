@@ -10,8 +10,8 @@ const defaultSort = {code: 'ddi', ascending: false};
 const secondaryBlocks = new Set(['dannye', 'rezulьtativnostь', 'analiz_effektivnostь', 'modeli_i_ai_proniknovenie']);
 const legend = [['danger', '< 40%'], ['warning', '40–60%'], ['info', '61–80%'], ['success', '81–100%']];
 
-export function DashboardMatrix({products, rows, period, categories, onClose, onOpen}) {
-  const [category, setCategory] = useState('all');
+export function DashboardMatrix({products, rows, period, categories, initialCategory = 'all', onClose, onOpen}) {
+  const [category, setCategory] = useState(initialCategory);
   const [group, setGroup] = useState('team');
   const [query, setQuery] = useState('');
   const [expanded, setExpanded] = useState(false);

@@ -121,9 +121,19 @@ function DashboardActionCard({icon, title, description, action, onClick, seconda
   </Card>;
 }
 
+function MatrixButton({category, onOpen}) {
+  const label = category ? `Открыть матрицу DDI — ${category.label}` : 'Открыть матрицу DDI';
+  return (
+    <Button className="dashboard-radar-expand" view="flat-secondary" size="m"
+      title={label} aria-label={label} aria-haspopup="dialog" onClick={() => onOpen(category?.key ?? 'all')}>
+      <Icon data={ChevronsExpandUpRight} size={18} />
+    </Button>
+  );
+}
+
 export function DashboardPage({products, rows, baselineProducts, baselineRows, maturity, summaryFilters, onSummaryFiltersChange, onOpen, onAbout, onInitiatives}) {
   const compactRadar = useMediaQuery('(max-width: 560px)');
-  const [matrixOpen, setMatrixOpen] = useState(false);
+  const [matrixCategory, setMatrixCategory] = useState(null);
   const [catalogType, setCatalogType] = useState('');
   const [catalogMaturity, setCatalogMaturity] = useState(null);
   const [teamContactOpen, setTeamContactOpen] = useState(false);
@@ -294,10 +304,11 @@ export function DashboardPage({products, rows, baselineProducts, baselineRows, m
         <CategoryStripLegend categories={filledCategoryCards} />
       </Card> : <section className="dashboard-category-grid" aria-label="Сводка по типам команд">
         {categoryCards.map((category) => <Card key={category.key} className={`dashboard-category-card dashboard-category-${category.tone}${category.items.length ? '' : ' is-empty'}`} view="outlined">
+          <MatrixButton category={category} onOpen={setMatrixCategory} />
           <div className="dashboard-category-head"><div className="dashboard-category-icon"><Icon data={category.icon} size={20} /></div><h2>{category.label}</h2></div>
           <div className="dashboard-category-score"><div>{category.average === null ? <Text variant="subheader-2" color="secondary">Нет данных</Text> : <><strong>{category.average}%</strong><span>/100</span></>}</div>{category.delta !== null && <div className={`index-quarter-delta index-quarter-delta-${category.delta > 0 ? 'positive' : category.delta < 0 ? 'negative' : 'neutral'} dashboard-card-quarter-delta`} title="Изменение к предыдущему кварталу" aria-label={`${category.delta > 0 ? 'рост' : category.delta < 0 ? 'снижение' : 'без изменения'} на ${Math.abs(category.delta)} процентных пунктов к ${category.previousPeriod}`}><span className="index-quarter-delta-badge"><span className="index-quarter-delta-direction" aria-hidden="true" /><strong className="index-quarter-delta-value">{category.delta > 0 ? '+' : category.delta < 0 ? '−' : ''}{Math.abs(category.delta)} п.п.</strong></span></div>}<span className="dashboard-category-caption">Средний Data-Driven Index B2C</span><small>Оценено команд: <b>{category.items.filter((item) => Number.isFinite(item.score)).length}</b></small></div>
           <div className="dashboard-maturity"><span>По уровню зрелости</span><div className="dashboard-maturity-grid">{category.maturityCounts.map((level) => <button type="button" className="dashboard-maturity-counter" key={level.theme} disabled={!level.count} onClick={() => { setCatalogMaturity(level); setCatalogType(category.typeLabel); }}><span>{level.label}</span><strong>{level.count}</strong><Icon data={ChevronRight} size={13} /></button>)}</div></div>
-          <Button className="dashboard-category-footer" view="flat-info" disabled={!category.items.length} onClick={() => { setCatalogMaturity(null); setCatalogType(category.typeLabel); }}>Все {category.label.toLowerCase()}</Button>
+          <Button className="dashboard-category-footer" view="flat-info" disabled={!category.items.length} onClick={() => { setCatalogMaturity(null); setCatalogType(category.typeLabel); }}>Динамика между кварталами</Button>
         </Card>)}
       </section>}
 
@@ -314,15 +325,11 @@ export function DashboardPage({products, rows, baselineProducts, baselineRows, m
 
       <section className="dashboard-analysis-grid">
         <Card className="dashboard-radar-card" view="outlined"><div className="dashboard-radar-side"><div className="dashboard-card-title"><div><h2>{unit ? `Профиль юнита ${unit}` : 'Профиль B2C'}</h2>{unit && <span>Среднее по B2C — {radarAverage === null ? 'нет данных' : `${radarAverage}%`}</span>}</div></div><div className={`dashboard-index-summary index-card tone-${profileTone}`} aria-label={`${profileCaption}: ${profileScore === null ? 'нет данных' : `${profileScore}%`}`}><div className="index-card-title"><span>{profileCaption}</span></div><div className="index-score"><strong>{profileScore === null ? '—' : `${profileScore}%`}</strong><b>/ 100</b><em>{profileLevel || 'Нет данных'}</em></div>{profileDelta !== null && <div className={`index-quarter-delta index-quarter-delta-${profileDelta > 0 ? 'positive' : profileDelta < 0 ? 'negative' : 'neutral'}`}><span className="index-quarter-delta-badge"><span className="index-quarter-delta-direction" aria-hidden="true" /><strong className="index-quarter-delta-value">{profileDelta > 0 ? '+' : profileDelta < 0 ? '−' : ''}{Math.abs(profileDelta).toLocaleString('ru-RU', {maximumFractionDigits: 1})} <span>п.п.</span></strong></span><span className="index-quarter-delta-caption">ко {previousPeriod}</span></div>}<Progress value={profileScore || 0} theme={profileTone === 'default' ? 'default' : profileTone} size="s" /><div className="scale">{MATURITY_LEVELS.map((level) => <span key={level}>{level}</span>)}</div><div className="index-next-level"><Text variant="body-1" color={profileNextLevel ? 'primary' : 'positive'}>{profileScore === null ? 'Нет данных для расчёта' : profileNextLevel ? `До уровня «${profileNextLevel.name}» — ${Math.max(0, profileNextLevel.threshold - profileScore)}%` : 'Достигнут уровень Лидеры Data Driven'}</Text></div>{goalProgress.supported && <div className="dashboard-goal-summary"><span><i className={`metric-light ${goalProgress.total > 0 && goalProgress.met === goalProgress.total ? 'metric-light-success' : 'metric-light-warning'}`} aria-hidden="true" />Цель выполнена: <b>{goalProgress.met}/{goalProgress.comparable}</b> · {goalProgress.share === null ? '—' : `${Math.round(goalProgress.share * 100)}%`}</span><Button view="flat-info" size="s" className="dashboard-goal-details" onClick={() => setGoalDialogOpen(true)}>Подробнее →</Button></div>}</div></div><div className="dashboard-radar"><ResponsiveContainer width="100%" height="100%"><RadarChart data={radarPoints} outerRadius={compactRadar ? '38%' : '72%'}><PolarGrid stroke="var(--g-color-line-generic)" /><PolarAngleAxis dataKey="name" tick={(props) => <DashboardRadarTick {...props} compact={compactRadar} active={props.payload.value === hoveredBlock} />} /><PolarRadiusAxis domain={[0, 100]} tick={false} axisLine={false} /><Tooltip formatter={(value, name) => [value == null ? 'Не применимо' : `${value}%`, name]} /><Legend /><Radar name={`B2C · ${period}`} dataKey="b2c" stroke={unit ? 'var(--g-color-text-hint)' : 'var(--g-color-text-info-heavy)'} fill="var(--g-color-base-info-heavy)" fillOpacity={unit ? 0 : 0.12} strokeWidth={2} strokeDasharray={unit ? '1 4' : undefined} shape={<ApplicableRadarShape />} dot={<ApplicableRadarDot dotFill={unit ? 'var(--g-color-text-hint)' : 'var(--g-color-text-info-heavy)'} dotRadius={2} />} />{unit && <Radar name={`${unit} · ${period}`} dataKey="unit" stroke="var(--g-color-text-info-heavy)" fill="var(--g-color-base-info-heavy)" fillOpacity={0.18} strokeWidth={2} shape={<ApplicableRadarShape />} dot={<ApplicableRadarDot dotFill="var(--g-color-base-info-heavy)" dotRadius={3} />} />}{radarComparison.hasPrevious && <Radar name={`${unit || 'B2C'} · ${radarComparison.previousPeriod}`} dataKey="previous" stroke="var(--g-color-text-secondary)" fill="var(--g-color-base-generic-medium)" fillOpacity={0.04} strokeWidth={2} strokeDasharray="5 4" shape={<ApplicableRadarShape />} dot={<ApplicableRadarDot dotFill="var(--g-color-text-secondary)" dotRadius={2} />} />}</RadarChart></ResponsiveContainer></div>
-          <Button className="dashboard-radar-expand" view="flat-secondary" size="m"
-            title="Открыть матрицу DDI" aria-label="Открыть матрицу DDI" aria-haspopup="dialog"
-            onClick={() => setMatrixOpen(true)}>
-            <Icon data={ChevronsExpandUpRight} size={18} />
-          </Button>
+          <MatrixButton onOpen={setMatrixCategory} />
         </Card>
-        {matrixOpen && (
+        {matrixCategory && (
           <DashboardMatrix products={periodProducts} rows={rows} period={period} categories={categoryMeta}
-            onClose={() => setMatrixOpen(false)} onOpen={onOpen} />
+            initialCategory={matrixCategory} onClose={() => setMatrixCategory(null)} onOpen={onOpen} />
         )}
         <Card className="dashboard-antitop-card" view="outlined"><div className="dashboard-card-title"><div><h2>Ключевые западающие зоны</h2><span>Отклонения по метрикам всех команд</span></div><Label theme="danger">Антитоп</Label></div><div className="dashboard-antitop-list">{antiTop.slice(0, ANTITOP_PREVIEW_SIZE).map((item, index) => <AntiTopRow key={`${item.block}-${item.name}`} item={item} position={index + 1} onHover={setHoveredBlock} />)}</div>{antiTop.length > ANTITOP_PREVIEW_SIZE && <div className="dashboard-antitop-more"><Button view="flat" size="s" width="max" onClick={() => setAntiTopOpen(true)}>Показать ещё <Icon data={ChevronDown} size={13} /></Button></div>}</Card>
       </section>
